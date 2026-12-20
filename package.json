@@ -1,0 +1,33 @@
+{
+  "name": "fertilizer-sales",
+  "productName": "Gestion Engrais",
+  "version": "0.1.0",
+  "description": "Gestion vente engrais — تسيير بيع الأسمدة",
+  "main": "electron/main.js",
+  "author": "AllioucheAdel",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dz.fertilizer.sales",
+    "productName": "Gestion Engrais",
+    "files": ["electron/**", "app/**", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis", "icon": "app/icons/icon-512.png" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gestion Engrais",
+      "artifactName": "Gestion-Engrais-Setup-${version}.${ext}"
+    }
+  }
+}
